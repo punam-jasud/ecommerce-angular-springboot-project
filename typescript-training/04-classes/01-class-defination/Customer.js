@@ -8,6 +8,6 @@ class Customer {
     }
 }
 // Let's create an instance of the Customer class
-let customer = new Customer("John", "Doe");
-console.log(customer.firstName); // Output: John
-console.log(customer.lastName); // Output: Doe
+let customerObj = new Customer("John", "Doe");
+console.log(customerObj.firstName); // Output: John
+console.log(customerObj.lastName); // Output: Doe
