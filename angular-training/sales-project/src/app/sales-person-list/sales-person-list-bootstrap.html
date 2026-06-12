@@ -1,0 +1,40 @@
+<table class="table table-hover"> 
+    <thead class="table-dark">
+        <tr>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Email</th>
+            <th>Sales Volume</th>
+            <th>Met Quota?</th>
+        </tr>
+    </thead>
+    <tbody>
+        
+        <!-- <tr *ngFor="let salesPerson of salesPersonList">
+            <td>{{ salesPerson.firstName }}</td>
+            <td>{{ salesPerson.lastName }}</td>
+            <td>{{ salesPerson.email }}</td>
+            <td>{{ salesPerson.salesVolume | currency }}</td>
+            <td>
+                <div *ngIf="salesPerson.salesVolume > 200000; else myElseBlock">Yes</div>
+                <ng-template #myElseBlock>No</ng-template>
+            </td>
+        </tr> -->
+
+        @for(salesPerson of salesPersonList; track salesPerson.email) {
+            <tr [class.highlight-high]="salesPerson.salesVolume > 200000">
+                <td>{{ salesPerson.firstName }}</td>
+                <td>{{ salesPerson.lastName }}</td>
+                <td>{{ salesPerson.email }}</td>
+                <td>{{ salesPerson.salesVolume | currency }}</td>
+                <td>
+                    @if(salesPerson.salesVolume >= 200000) {
+                        Yes
+                    } @else {
+                        No
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

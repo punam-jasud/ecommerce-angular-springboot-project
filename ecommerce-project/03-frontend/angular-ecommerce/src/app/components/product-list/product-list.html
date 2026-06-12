@@ -1,0 +1,3 @@
+@for(product of products(); track product.name) {
+    <p>{{ product.name }} : {{ product.unitPrice | currency }}</p>
+}
